@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -13,6 +14,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,12 +46,12 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="bg-accent hover:bg-accent-light text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
+          <button
+            onClick={() => router.push('/checkout')}
+            className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:shadow-lg hover:shadow-green-500/25"
           >
-            Hire Me
-          </a>
+            💼 Hire Me — $25
+          </button>
         </div>
 
         {/* Mobile toggle */}
@@ -81,13 +83,15 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setMobileOpen(false)}
-            className="block bg-accent hover:bg-accent-light text-white px-5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 text-center"
+          <button
+            onClick={() => {
+              setMobileOpen(false);
+              router.push('/checkout');
+            }}
+            className="block w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-center"
           >
-            Hire Me
-          </a>
+            💼 Hire Me — $25
+          </button>
         </div>
       )}
     </nav>

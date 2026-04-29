@@ -1,3 +1,5 @@
+import HireButton from './HireButton';
+
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -30,6 +32,7 @@ export default function Hero() {
           >
             View My Work
           </a>
+          <HireButton />
           <a
             href="#contact"
             className="glass hover:bg-white/10 text-white px-8 py-4 rounded-xl text-lg font-medium transition-all duration-200"

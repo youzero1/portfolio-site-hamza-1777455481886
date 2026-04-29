@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -12,7 +14,6 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // In a real app, you'd send this to an API route
     setSubmitted(true);
   };
 
@@ -27,6 +28,18 @@ export default function Contact() {
           <p className="text-muted mt-4 max-w-xl mx-auto">
             Have a project in mind? I&apos;d love to hear about it. Send me a message and let&apos;s create something amazing.
           </p>
+        </div>
+
+        {/* Hire CTA Banner */}
+        <div className="glass rounded-2xl p-8 mb-12 text-center bg-gradient-to-r from-green-500/10 to-emerald-600/10 border-green-500/20">
+          <h3 className="text-2xl font-bold mb-2">Ready to get started?</h3>
+          <p className="text-muted mb-6">Book a 1-hour consultation session for just $25</p>
+          <button
+            onClick={() => router.push('/checkout')}
+            className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white px-8 py-4 rounded-xl text-lg font-medium transition-all duration-200 hover:shadow-lg hover:shadow-green-500/25"
+          >
+            💼 Hire Me — $25
+          </button>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12">
